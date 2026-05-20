@@ -1,0 +1,12 @@
+{:deps {no.cjohansen/powerpack {:mvn/version "2025.10.22"}
+        org.clj-commons/hickory {:mvn/version "0.7.4"}}
+ :paths ["src" "resources"]
+ :aliases
+ {:dev  {:extra-paths ["dev"]}
+  :convert {:exec-fn nlloyd.convert/html->hiccup-file
+            :exec-args {:input "page.html" :output "src/my_site/pages/converted.clj"}
+            :main-opts ["-m" "nlloyd.convert"]}
+  :serve {:extra-paths ["dev" "."]
+          :main-opts ["-m" "nlloyd.serve"]}
+  :build {:extra-paths ["dev"]
+          :main-opts ["-m" "nlloyd.build"]}}}
